@@ -163,7 +163,7 @@ export default function BookingPage({ onNavigate }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Form */}
-          <div className="booking-stagger lg:col-span-6 rounded-2xl border border-white/15 bg-[#0B0D15] p-6 sm:p-8 hud-scanlines">
+          <div className="booking-stagger lg:col-span-6 rounded-2xl border border-white/15 bg-[#0B0D15] p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label className="block font-mono-hud text-[11px] tracking-[0.12em] text-[#8E92A4] mb-2">
@@ -312,7 +312,7 @@ export default function BookingPage({ onNavigate }) {
           {/* Right: Neon Lunar Tapri VIP Pass Preview / Placeholder */}
           <div className="booking-stagger lg:col-span-6">
             {vipPass ? (
-              <div className="rounded-2xl border-2 border-[#B8FF00] bg-[#0B0D15] p-6 sm:p-8 space-y-5 shadow-[0_0_55px_rgba(184,255,0,0.22)] hud-scanlines">
+              <div className="rounded-2xl border-2 border-[#B8FF00] bg-[#0B0D15] p-6 sm:p-8 space-y-5 shadow-[0_0_55px_rgba(184,255,0,0.22)]">
                 <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-4">
                   <div className="flex items-center gap-3">
                     <img
@@ -422,7 +422,7 @@ export default function BookingPage({ onNavigate }) {
                 </button>
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-white/20 bg-[#0B0D15]/60 p-8 sm:p-12 text-center space-y-4 hud-scanlines">
+              <div className="rounded-2xl border border-dashed border-white/20 bg-[#0B0D15] p-8 sm:p-12 text-center space-y-4">
                 <div className="w-14 h-14 mx-auto rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6]">
                   <Ticket className="w-6 h-6" />
                 </div>

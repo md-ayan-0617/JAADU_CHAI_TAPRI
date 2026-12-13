@@ -46,7 +46,7 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
               className="font-syne font-extrabold uppercase tracking-[-0.025em] leading-[1.0] text-[#F4F1EA]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.8rem)' }}
             >
-              EXTRATERESTRIALS <span className="text-[#B8FF00]">ONLY</span> CLUB
+              EXTRATERRESTRIALS <span className="text-[#B8FF00]">ONLY</span> CLUB
             </h2>
           </div>
 
@@ -65,34 +65,27 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
               {/* Portrait */}
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#040509]">
                 {alien.isCutout && (
-                  <>
-                    {/* Moody Dark-Cosmic Spotlight Backdrop behind Transparent Cutout */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        background: `radial-gradient(circle at 50% 42%, ${alien.accent}33 0%, rgba(59,130,246,0.14) 38%, #040509 78%)`,
-                      }}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-10 top-14 bottom-12 rounded-full blur-2xl opacity-45 pointer-events-none"
-                      style={{ backgroundColor: alien.accent }}
-                    />
-                  </>
+                  /* Crisp Dark-Cosmic Spotlight Backdrop (Zero Blur) */
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: `radial-gradient(circle at 50% 40%, ${alien.accent}38 0%, rgba(59,130,246,0.16) 40%, #040509 76%)`,
+                    }}
+                  />
                 )}
                 <img
                   src={alien.image}
                   alt={`${alien.name} — ${alien.origin}`}
                   className={
                     alien.isCutout
-                      ? 'relative z-[1] w-full h-full object-contain object-bottom pt-10 px-3 drop-shadow-[0_14px_30px_rgba(4,5,9,0.95)] contrast-[1.06] transition-transform duration-700 group-hover:scale-105'
+                      ? 'relative z-[1] w-full h-full object-contain object-bottom pt-10 px-3 contrast-[1.06] transition-transform duration-700 group-hover:scale-105'
                       : 'w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105'
                   }
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 z-[2] bg-gradient-to-t from-[#0B0D15] via-[#0B0D15]/30 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-24 z-[2] bg-gradient-to-t from-[#0B0D15] via-[#0B0D15]/80 to-transparent pointer-events-none"
                 />
 
                 <div className="absolute top-4 left-4 right-4 z-[3] flex items-center justify-between gap-2">
@@ -117,7 +110,7 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
               </div>
 
               {/* Quote & Rating */}
-              <div className="p-5 sm:p-6 space-y-4 hud-scanlines flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
                 <blockquote className="font-space text-sm md:text-[15px] text-[#F4F1EA]/90 leading-relaxed italic">
                   &ldquo;{alien.quote}&rdquo;
                 </blockquote>
@@ -153,7 +146,7 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
         </div>
 
         {/* NO HUMANS ALLOWED Biometric Warning Banner + Enter Tapri CTA */}
-        <div className="mt-14 rounded-2xl border-2 border-[#FF1E56]/60 bg-gradient-to-r from-[#1a070e] via-[#0B0D15] to-[#081020] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_0_50px_rgba(255,30,86,0.16)] hud-scanlines">
+        <div className="mt-14 rounded-2xl border-2 border-[#FF1E56]/60 bg-gradient-to-r from-[#1a070e] via-[#0B0D15] to-[#081020] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_0_50px_rgba(255,30,86,0.16)]">
           <div className="flex items-start gap-4">
             <div className="p-3 rounded-xl bg-[#FF1E56]/20 border border-[#FF1E56]/60 text-[#FF1E56] shrink-0">
               <ShieldAlert className="w-6 h-6" />
@@ -163,11 +156,11 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
                 <span>BIOMETRIC GATE // NO HUMANS ALLOWED</span>
               </div>
               <h3 className="font-syne font-extrabold text-xl sm:text-2xl text-[#F4F1EA] mt-1">
-                HUMANS WILL BE TELEPORTED BACK TO KASAULI IMMEDIATELY.
+                DHARTI KE LOG YAHAN BHI EMI AUR TRAFFIC KI BAATEIN KARTE HAIN!
               </h3>
               <p className="font-space text-sm text-[#8E92A4] mt-1.5 max-w-2xl">
-                Extraterrestrials, Star-Truckers, and Moon-Stationed Martians: step inside the
-                counter for authentic Indian Chai, Vimal, Rajnigandha &amp; 90s Bollywood hits.
+                No Humans Allowed — Dhoop se Jadoo chalta hai, aur Wagh Bakri + Gold Flake se poora
+                Brahmaand! Step inside for cutting chai &amp; cosmic pan masala.
               </p>
             </div>
           </div>

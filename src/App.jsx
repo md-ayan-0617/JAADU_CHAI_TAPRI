@@ -90,10 +90,6 @@ function AppShell() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#040509] text-[#F4F1EA]">
-      {/* Global Atmospheric Layers */}
-      <div aria-hidden="true" className="film-grain-overlay" />
-      <div aria-hidden="true" className="crt-vignette-overlay" />
-
       {/* Zero-Gravity Bioluminescent Ember & Sunlight Particles */}
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none overflow-hidden z-[4]">
         {MOTES.map((m) => (
@@ -119,7 +115,7 @@ function AppShell() {
         ref={curtainRef}
         aria-hidden="true"
         style={{ transform: 'translateY(100%)' }}
-        className="fixed inset-0 z-[9995] pointer-events-none bg-[#040509] border-t-2 border-[#B8FF00] flex items-center justify-center hud-scanlines"
+        className="fixed inset-0 z-[9995] pointer-events-none bg-[#040509] border-t-2 border-[#B8FF00] flex items-center justify-center"
       >
         <div className="font-mono-hud text-xs tracking-[0.22em] text-[#B8FF00] px-4 py-2 border border-[#B8FF00]/40 bg-[#0B0D15]">
           WARPING CRATER SECTOR... [ALIENS ONLY]

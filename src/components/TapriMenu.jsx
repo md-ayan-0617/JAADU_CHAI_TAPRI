@@ -19,6 +19,7 @@ export default function TapriMenu({
   const [justAddedId, setJustAddedId] = useState(null);
   const sectionRef = useRef(null);
   const cardsRef = useRef([]);
+  const imgRefs = useRef({});
 
   const filteredItems =
     activeCategory === 'ALL ITEMS'
@@ -45,9 +46,24 @@ export default function TapriMenu({
     const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
       cancelAnimationFrame(rafId);
+      gsap.killTweensOf(Object.values(imgRefs.current).filter(Boolean));
       ctx.revert();
     };
   }, [activeCategory]);
+
+  const handleCardHover = (id, idx, entering) => {
+    const imgEl = imgRefs.current[id];
+    if (!imgEl) return;
+    const tiltDeg = idx % 2 === 0 ? -2.5 : 2.5;
+    gsap.killTweensOf(imgEl);
+    gsap.to(imgEl, {
+      y: entering ? -8 : 0,
+      scale: entering ? 1.04 : 1,
+      rotation: entering ? tiltDeg : 0,
+      duration: 0.35,
+      ease: 'power2.out',
+    });
+  };
 
   const handleAdd = (item) => {
     onAddToCart(item);
@@ -63,19 +79,9 @@ export default function TapriMenu({
   const totalCoins = subtotalCoins + taxCoins;
   const totalCount = cart.reduce((acc, row) => acc + row.qty, 0);
 
-  const getColSpan = (idx) => {
-    if (activeCategory !== 'ALL ITEMS') return 'lg:col-span-6';
-    const pattern = [
-      'lg:col-span-7',
-      'lg:col-span-5',
-      'lg:col-span-5',
-      'lg:col-span-7',
-      'lg:col-span-6',
-      'lg:col-span-6',
-      'lg:col-span-7',
-      'lg:col-span-5',
-    ];
-    return pattern[idx % pattern.length];
+  const getColSpan = () => {
+    if (filteredItems.length <= 2) return 'lg:col-span-6';
+    return 'lg:col-span-4';
   };
 
   return (
@@ -132,68 +138,67 @@ export default function TapriMenu({
                 key={item.id}
                 ref={(el) => (cardsRef.current[idx] = el)}
                 data-cursor="chai"
-                className={`group relative rounded-xl overflow-hidden border border-white/15 bg-[#0B0D15] hover:border-white/35 transition-all duration-300 flex flex-col justify-between ${getColSpan(
-                  idx
-                )}`}
+                onMouseEnter={() => handleCardHover(item.id, idx, true)}
+                onMouseLeave={() => handleCardHover(item.id, idx, false)}
+                className={`group relative rounded-xl overflow-hidden border border-white/15 bg-[#0B0D15] hover:border-white/35 transition-colors duration-300 flex flex-col justify-between ${getColSpan()}`}
               >
-                {/* Corner Crosshair Ticks */}
-                <span className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-white/40 z-20 pointer-events-none" />
-                <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-white/40 z-20 pointer-events-none" />
-                <span className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-white/40 z-20 pointer-events-none" />
-                <span className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-white/40 z-20 pointer-events-none" />
-
-                {/* Moody 35mm Visual Frame */}
-                <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-[#040509]">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0B0D15] via-[#0B0D15]/30 to-transparent"
-                  />
-
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="font-mono-hud text-[10px] tracking-[0.12em] px-2.5 py-1 bg-[#040509]/85 border border-white/15 text-[#F4F1EA]">
+                {/* Clean Dark Crater Product Pedestal Frame (Zero Blur, Zero Scanlines, Zero Clutter) */}
+                <div
+                  className="relative h-64 sm:h-72 w-full overflow-hidden flex items-center justify-center p-6 pt-12 pb-8"
+                  style={{
+                    background: `radial-gradient(circle at 50% 62%, ${item.accent}22 0%, rgba(11,13,21,0.55) 52%, #040509 82%)`,
+                  }}
+                >
+                  <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                    <span className="font-mono-hud text-[10px] tracking-[0.12em] text-[#8E92A4]">
                       {item.code}
                     </span>
                     <span
-                      className="font-mono-hud text-[10px] tracking-[0.1em] px-2.5 py-1 bg-[#040509]/85 border"
-                      style={{ borderColor: `${item.accent}66`, color: item.accent }}
+                      className="font-mono-hud text-[10px] tracking-[0.1em]"
+                      style={{ color: item.accent }}
                     >
                       {item.tag}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="font-desi text-sm px-2.5 py-0.5 rounded bg-[#040509]/85 border border-[#FF9F1C]/40 text-[#FF9F1C]">
-                      {item.hindiBadge}
-                    </span>
-                    {item.ownerAvatar && (
-                      <div className="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-[#040509]/90 border border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-                        <img
-                          src={item.ownerAvatar}
-                          alt="Ustad Jadoo Owner Special"
-                          className="w-6 h-6 rounded-full object-cover object-top border border-blue-500/40 contrast-110"
-                        />
-                        <span className="font-mono-hud text-[9px] tracking-[0.08em] text-[#93C5FD]">
-                          JADOO SPECIAL
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                  <img
+                    ref={(el) => (imgRefs.current[item.id] = el)}
+                    src={item.image}
+                    alt={item.name}
+                    onError={(e) => {
+                      if (item.fallbackImage && !e.currentTarget.dataset.fallbackApplied) {
+                        e.currentTarget.dataset.fallbackApplied = '1';
+                        e.currentTarget.src = item.fallbackImage;
+                      }
+                    }}
+                    className="relative z-10 w-full h-full max-h-48 object-contain will-change-transform"
+                  />
+
+                  {/* Subtle Dark Crater Pedestal Ellipse */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute bottom-4 left-1/2 -translate-x-1/2 w-44 h-4 rounded-[100%] border border-white/15 bg-[#070910] pointer-events-none"
+                  />
                 </div>
 
                 {/* Card Body */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 hud-scanlines">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 border-t border-white/10">
                   <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono-hud text-[10px] tracking-[0.12em] text-[#8E92A4]">
+                        {item.category}
+                      </span>
+                      <span className="font-desi text-xs text-[#FF9F1C]">
+                        {item.hindiBadge}
+                      </span>
+                    </div>
+
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-2.5">
                       <h3 className="font-syne font-bold text-lg sm:text-xl text-[#F4F1EA] chromatic-hover leading-snug">
                         {item.name}
                       </h3>
                       <div className="shrink-0 font-mono-hud text-xs font-bold px-2.5 py-1 rounded border border-[#B8FF00]/45 bg-[#B8FF00]/10 text-[#B8FF00]">
-                        ✦ {item.starCoins} STAR-COINS
+                        ✦ {item.starCoins}
                       </div>
                     </div>
 
@@ -249,10 +254,10 @@ export default function TapriMenu({
         </button>
       )}
 
-      {/* Slide-Over Alien Order Drawer */}
+      {/* Slide-Over Alien Order Drawer (Crisp Solid Scrim, Zero Blur) */}
       {isCartOpen && (
-        <div className="fixed inset-0 z-[70] flex justify-end bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-md h-full bg-[#0B0D15] border-l border-white/15 flex flex-col justify-between p-6 overflow-y-auto hud-scanlines">
+        <div className="fixed inset-0 z-[70] flex justify-end bg-black/85">
+          <div className="relative w-full max-w-md h-full bg-[#0B0D15] border-l border-white/15 flex flex-col justify-between p-6 overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/15">
                 <div>
@@ -280,9 +285,9 @@ export default function TapriMenu({
 
               {cart.length === 0 ? (
                 <div className="py-16 text-center space-y-3">
-                  <p className="font-mono-hud text-sm text-[#8E92A4]">TRAY IS EMPTY, ALIEN.</p>
-                  <p className="font-space text-xs text-[#8E92A4]">
-                    Add Wagh Bakri Chai or Vimal Cosmic Pan Masala to begin.
+                  <p className="font-mono-hud text-sm text-[#8E92A4]">TRAY KHAAALI HAI, BHAI!</p>
+                  <p className="font-mono-hud text-xs text-[#B8FF00] px-3 py-2 border border-[#B8FF00]/30 rounded bg-[#090B12]">
+                    UDHAAR EK JADU HAI — HUM DENGE AUR AAP GAYAB HO JAOGE (PAY IN STAR-COINS ONLY)
                   </p>
                 </div>
               ) : (
@@ -327,6 +332,10 @@ export default function TapriMenu({
 
             {cart.length > 0 && (
               <div className="pt-5 mt-6 border-t border-white/15 space-y-3">
+                <div className="p-3 rounded-lg border border-[#B8FF00]/40 bg-[#090B12] font-mono-hud text-[11px] leading-relaxed text-[#B8FF00]">
+                  UDHAAR EK JADU HAI — HUM DENGE AUR AAP GAYAB HO JAOGE (PAY IN STAR-COINS ONLY)
+                </div>
+
                 <div className="space-y-1.5 font-mono-hud text-xs">
                   <div className="flex justify-between text-[#8E92A4]">
                     <span>Items Subtotal</span>

@@ -36,40 +36,49 @@ export default function WalkmanPlayer() {
   const reelLeftRef = useRef(null);
   const reelRightRef = useRef(null);
   const reelTweensRef = useRef([]);
-  const pendingAutoPlayRef = useRef(false);
+  const localMapRef = useRef({});
+  const isPlayingRef = useRef(false);
 
   const activeTrack = CASSETTE_TRACKS[activeTrackIdx];
 
-  // Resolve local /songs/trackX.mp3 override if present (checking audio MIME so SPA HTML fallback doesn't trigger false positive)
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  // Probe local /songs/trackX.mp3 overrides once on mount so taps stay 100% synchronous for mobile browsers
   useEffect(() => {
     let cancelled = false;
-    setAudioError('');
-    setCurrentTime(0);
-    setDuration(0);
 
-    async function pickSource() {
-      try {
-        const res = await fetch(activeTrack.localSrc, { method: 'HEAD' });
-        const ct = res.headers.get('content-type') || '';
-        if (!cancelled && res.ok && ct.startsWith('audio/')) {
-          setResolvedSrc(activeTrack.localSrc);
-          setSourceSourceType('LOCAL MP3');
-          return;
-        }
-      } catch {
-        // ignore HEAD failure and use verified streamUrl
-      }
-      if (!cancelled) {
-        setResolvedSrc(activeTrack.streamUrl);
+    async function probeLocalTracks() {
+      await Promise.allSettled(
+        CASSETTE_TRACKS.map(async (track) => {
+          try {
+            const res = await fetch(track.localSrc, { method: 'HEAD' });
+            const ct = res.headers.get('content-type') || '';
+            if (res.ok && ct.startsWith('audio/')) {
+              localMapRef.current[track.localSrc] = true;
+            }
+          } catch {
+            // ignore HEAD failure; streamUrl remains primary
+          }
+        })
+      );
+
+      if (cancelled) return;
+      const initialTrack = CASSETTE_TRACKS[0];
+      if (localMapRef.current[initialTrack.localSrc] && !isPlayingRef.current) {
+        setResolvedSrc(initialTrack.localSrc);
+        setSourceSourceType('LOCAL MP3');
+      } else {
         setSourceSourceType('CRATER STREAM');
       }
     }
 
-    pickSource();
+    probeLocalTracks();
     return () => {
       cancelled = true;
     };
-  }, [activeTrackIdx, activeTrack]);
+  }, []);
 
   // Keep HTML5 <audio> volume & muted synced
   useEffect(() => {
@@ -121,29 +130,35 @@ export default function WalkmanPlayer() {
     return () => clearInterval(timer);
   }, [isPlaying]);
 
-  // When resolvedSrc updates & user already requested playback, trigger play cleanly
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !resolvedSrc) return;
-    audio.load();
-    if (pendingAutoPlayRef.current || isPlaying) {
-      pendingAutoPlayRef.current = false;
-      setIsBuffering(true);
-      audio
-        .play()
-        .then(() => {
-          setIsPlaying(true);
-          setIsBuffering(false);
-          setAudioError('');
-        })
-        .catch(() => {
-          setIsBuffering(false);
-        });
+  const playAudioSafely = (audio) => {
+    if (!audio) return;
+    setIsBuffering(true);
+    try {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+            setIsBuffering(false);
+            setAudioError('');
+          })
+          .catch(() => {
+            setIsBuffering(false);
+            setIsPlaying(false);
+            setAudioError('Tap PLAY once more to start 90.4 FM audio or drop MP3s in public/songs/.');
+          });
+      } else {
+        setIsPlaying(true);
+        setIsBuffering(false);
+      }
+    } catch {
+      setIsBuffering(false);
+      setIsPlaying(false);
+      setAudioError('Playback unavailable on this device — drop MP3s in public/songs/ or retry.');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resolvedSrc]);
+  };
 
-  const togglePlay = async () => {
+  const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
     setAudioError('');
@@ -151,25 +166,37 @@ export default function WalkmanPlayer() {
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
+      setIsBuffering(false);
       return;
     }
 
-    try {
-      setIsBuffering(true);
-      await audio.play();
-      setIsPlaying(true);
-      setIsBuffering(false);
-    } catch {
-      setIsBuffering(false);
-      setIsPlaying(false);
-      setAudioError('Stream blocked or offline — drop MP3s in public/songs/ or retry.');
+    if (!audio.getAttribute('src')) {
+      audio.src = resolvedSrc;
     }
+    playAudioSafely(audio);
   };
 
   const selectTrack = (idx) => {
-    pendingAutoPlayRef.current = true;
+    const nextTrack = CASSETTE_TRACKS[idx];
+    if (!nextTrack) return;
+
+    const useLocal = Boolean(localMapRef.current[nextTrack.localSrc]);
+    const nextSrc = useLocal ? nextTrack.localSrc : nextTrack.streamUrl;
+
     setActiveTrackIdx(idx);
-    setIsPlaying(true);
+    setResolvedSrc(nextSrc);
+    setSourceSourceType(useLocal ? 'LOCAL MP3' : 'CRATER STREAM');
+    setAudioError('');
+    setCurrentTime(0);
+    setDuration(0);
+
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.src = nextSrc;
+      audio.load();
+      playAudioSafely(audio);
+    }
   };
 
   const handleNext = () => selectTrack((activeTrackIdx + 1) % CASSETTE_TRACKS.length);
@@ -187,16 +214,26 @@ export default function WalkmanPlayer() {
 
   const handleAudioError = () => {
     setIsBuffering(false);
-    // Automatic fallback between streamUrl and localSrc
-    if (resolvedSrc === activeTrack.streamUrl) {
-      setResolvedSrc(activeTrack.localSrc);
+    // Fall back to localSrc only if verified present during mount probe
+    if (resolvedSrc === activeTrack.streamUrl && localMapRef.current[activeTrack.localSrc]) {
+      const nextSrc = activeTrack.localSrc;
+      setResolvedSrc(nextSrc);
       setSourceSourceType('LOCAL FALLBACK');
-    } else {
-      setIsPlaying(false);
-      setAudioError(
-        `Could not load ${activeTrack.title}. Add ${activeTrack.localSrc} or check connection.`
-      );
+      const audio = audioRef.current;
+      if (audio) {
+        audio.src = nextSrc;
+        audio.load();
+        if (isPlayingRef.current) {
+          playAudioSafely(audio);
+        }
+      }
+      return;
     }
+
+    setIsPlaying(false);
+    setAudioError(
+      `Stream unavailable for ${activeTrack.title}. Add ${activeTrack.localSrc} or retry.`
+    );
   };
 
   return (
@@ -249,7 +286,7 @@ export default function WalkmanPlayer() {
           {/* Left: Tactile 1994 Cassette Deck */}
           <div
             data-cursor="play"
-            className="lg:col-span-7 rounded-2xl border border-white/20 bg-gradient-to-br from-[#121521] via-[#0B0D15] to-[#07080E] p-6 sm:p-8 flex flex-col justify-between shadow-[0_0_50px_rgba(255,30,86,0.12)] hud-scanlines"
+            className="lg:col-span-7 rounded-2xl border border-white/20 bg-gradient-to-br from-[#121521] via-[#0B0D15] to-[#07080E] p-6 sm:p-8 flex flex-col justify-between shadow-[0_0_50px_rgba(255,30,86,0.12)]"
           >
             {/* Top Walkman Brand Strip */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
@@ -421,7 +458,7 @@ export default function WalkmanPlayer() {
           </div>
 
           {/* Right: Tracklist Inlay Card */}
-          <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-[#0B0D15] p-6 sm:p-7 flex flex-col justify-between hud-scanlines">
+          <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-[#0B0D15] p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <span className="font-mono-hud text-xs tracking-[0.14em] text-[#FF9F1C]">

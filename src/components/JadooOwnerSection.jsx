@@ -123,35 +123,22 @@ export default function JadooOwnerSection({ dhoopLevel, onChargeDhoop }) {
             <span className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#FF9F1C] z-20 pointer-events-none" />
             <span className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#FF9F1C] z-20 pointer-events-none" />
 
-            {/* Portrait Frame matching real photo aspect with seamless dark lunar vignette */}
+            {/* Portrait Frame matching real photo aspect cleanly with zero overlay haze */}
             <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#040509]">
               <img
                 src={JADOO_OWNER_IMAGE}
                 alt="Ustad Jadoo — proprietor of Jadoo's Lunar Pan Thela"
-                className="w-full h-full object-cover object-top contrast-[1.08] brightness-[0.92] saturate-[1.1] transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              {/* Seamless dark lunar edge & blue rim-light vignette */}
-              <div
-                aria-hidden="true"
-                className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
-                  isSupercharged ? 'opacity-100' : 'opacity-90'
-                }`}
-                style={{
-                  background:
-                    'radial-gradient(circle at 46% 44%, transparent 38%, rgba(11,13,21,0.72) 76%, rgba(4,5,9,0.96) 100%), linear-gradient(to top, rgba(4,5,9,0.88) 2%, transparent 40%)',
-                  boxShadow: 'inset 0 0 42px rgba(59,130,246,0.32)',
-                }}
+                className="w-full h-full object-cover object-top contrast-[1.06] transition-transform duration-700 group-hover:scale-[1.03]"
               />
 
-              {/* Golden-Blue Solar Beam Sweep */}
+              {/* Crisp Golden-Blue Solar Beam Sweep (Zero Blur) */}
               <div
                 ref={beamRef}
                 aria-hidden="true"
                 className="absolute inset-y-0 -left-1/2 w-1/2 pointer-events-none opacity-0 skew-x-[-18deg]"
                 style={{
                   background:
-                    'linear-gradient(90deg, transparent 0%, rgba(255,159,28,0.5) 35%, rgba(59,130,246,0.85) 60%, transparent 100%)',
-                  filter: 'blur(8px)',
+                    'linear-gradient(90deg, transparent 0%, rgba(255,159,28,0.45) 35%, rgba(59,130,246,0.72) 60%, transparent 100%)',
                 }}
               />
             </div>
@@ -167,7 +154,7 @@ export default function JadooOwnerSection({ dhoopLevel, onChargeDhoop }) {
             </div>
 
             {/* Bottom Telemetry Bar inside Portrait */}
-            <div className="p-4 sm:p-5 border-t border-white/10 bg-[#0B0D15]/95 hud-scanlines">
+            <div className="p-4 sm:p-5 border-t border-white/10 bg-[#0B0D15]">
               <div className="flex items-center justify-between text-[11px] font-mono-hud mb-2">
                 <span className="text-[#8E92A4]">SOLAR DHOOP METER</span>
                 <span className={isSupercharged ? 'text-[#B8FF00] font-semibold' : 'text-[#3B82F6]'}>
@@ -230,7 +217,7 @@ export default function JadooOwnerSection({ dhoopLevel, onChargeDhoop }) {
 
           {/* Key Specs Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3.5 border border-white/10 bg-[#0B0D15] hud-scanlines">
+            <div className="p-3.5 border border-white/10 bg-[#0B0D15]">
               <div className="font-mono-hud text-[10px] text-[#8E92A4] tracking-[0.12em]">
                 EX-RESIDENCE
               </div>
@@ -238,7 +225,7 @@ export default function JadooOwnerSection({ dhoopLevel, onChargeDhoop }) {
                 KASAULI, HP
               </div>
             </div>
-            <div className="p-3.5 border border-white/10 bg-[#0B0D15] hud-scanlines">
+            <div className="p-3.5 border border-white/10 bg-[#0B0D15]">
               <div className="font-mono-hud text-[10px] text-[#8E92A4] tracking-[0.12em]">
                 SECRET FUEL
               </div>
@@ -246,7 +233,7 @@ export default function JadooOwnerSection({ dhoopLevel, onChargeDhoop }) {
                 DHOOP + BOURNVITA
               </div>
             </div>
-            <div className="col-span-2 sm:col-span-1 p-3.5 border border-white/10 bg-[#0B0D15] hud-scanlines">
+            <div className="col-span-2 sm:col-span-1 p-3.5 border border-white/10 bg-[#0B0D15]">
               <div className="font-mono-hud text-[10px] text-[#8E92A4] tracking-[0.12em]">
                 CURRENT SHIFT
               </div>

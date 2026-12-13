@@ -19,12 +19,14 @@
     font-family: 'Space Grotesk', sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
+    touch-action: pan-y;
   }
 
   body {
     background-color: var(--bg-void);
     color: var(--text-primary);
     overflow-x: hidden;
+    touch-action: pan-y;
     position: relative;
   }
 
@@ -50,56 +52,6 @@
 
 .font-desi {
   font-family: 'Rozha One', 'Poppins', sans-serif;
-}
-
-/* 35mm Analog Film Grain Overlay */
-@keyframes grainShift {
-  0%, 100% { transform: translate(0, 0); }
-  15% { transform: translate(-2%, -3%); }
-  30% { transform: translate(3%, -1%); }
-  45% { transform: translate(-3%, 2%); }
-  60% { transform: translate(2%, 3%); }
-  75% { transform: translate(-1%, -2%); }
-  90% { transform: translate(1%, 1%); }
-}
-
-.film-grain-overlay {
-  position: fixed;
-  inset: -10%;
-  width: 120%;
-  height: 120%;
-  pointer-events: none;
-  z-index: 9990;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  animation: grainShift 0.55s steps(4) infinite;
-}
-
-/* CRT Scanline Vignette & HUD Panel Scanlines */
-.crt-vignette-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9985;
-  background:
-    radial-gradient(circle at 50% 45%, transparent 52%, rgba(4, 5, 9, 0.58) 100%),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(244, 241, 234, 0.015) 0px,
-      rgba(244, 241, 234, 0.015) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-}
-
-.hud-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(244, 241, 234, 0.028) 0px,
-    rgba(244, 241, 234, 0.028) 1px,
-    transparent 1px,
-    transparent 4px
-  );
 }
 
 /* Zero-Gravity Bioluminescent Motes */
@@ -166,6 +118,21 @@
   color: transparent;
 }
 
+/* Equalizer Bars for Audio Badge */
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-anim {
+  transform-origin: bottom;
+  animation: eqBar 0.65s ease-in-out infinite alternate;
+}
+
 /* Click Shockwave Ring */
 @keyframes shockwave {
   0% {
@@ -188,14 +155,6 @@
   pointer-events: none;
   z-index: 9998;
   animation: shockwave 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Subtle CRT / Metal Signboard Texture */
-.tin-board-grid {
-  background-image:
-    linear-gradient(to right, rgba(244, 241, 234, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 234, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
 /* Custom thin dark scrollbar */

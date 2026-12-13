@@ -43,14 +43,19 @@ export default function HeroEarth() {
       ref={heroRef}
       aria-label="3D Orbit Earth Stage"
       className="relative w-full h-screen min-h-[640px] overflow-hidden bg-[#040509] select-none"
+      style={{ touchAction: 'pan-y' }}
     >
       {/* Clean Overflow-Clipped 3D Spline Earth Stage */}
       <div
         ref={splineWrapRef}
         data-cursor="spin"
-        className="absolute inset-x-0 top-0 -bottom-[80px] z-10 pointer-events-auto overflow-hidden"
+        className="absolute inset-x-0 top-0 -bottom-[80px] z-10 pointer-events-none md:pointer-events-auto overflow-hidden"
+        style={{ touchAction: 'pan-y' }}
       >
-        <div className="w-full h-full">
+        <div
+          className="w-full h-full pointer-events-none md:pointer-events-auto"
+          style={{ touchAction: 'pan-y' }}
+        >
           {!splineError ? (
             <Spline
               scene="https://prod.spline.design/dnt8QG7XgxMKLApX/scene.splinecode"
@@ -70,8 +75,8 @@ export default function HeroEarth() {
       <div className="absolute inset-x-0 top-[18%] sm:top-[20%] z-20 px-4 flex justify-center pointer-events-none">
         <h1
           ref={quoteRef}
-          className="text-center font-space font-medium uppercase tracking-[0.06em] leading-[1.25] text-[#F4F1EA] drop-shadow-[0_4px_24px_rgba(4,5,9,0.9)] will-change-transform"
-          style={{ fontSize: 'clamp(1.25rem, 3.1vw, 3.0rem)' }}
+          className="text-center font-space font-medium uppercase tracking-[0.06em] leading-[1.25] text-[#F4F1EA]"
+          style={{ fontSize: 'clamp(1.15rem, 3.1vw, 3.0rem)' }}
         >
           <span className="block">DHARTI GOL HAI,</span>
           <span className="block">AUR HAMARI CHAI ANMOL HAI.</span>

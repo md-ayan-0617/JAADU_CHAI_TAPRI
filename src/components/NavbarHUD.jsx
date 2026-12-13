@@ -18,24 +18,24 @@ export default function NavbarHUD({ currentPath, onNavigate }) {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#040509]/80 backdrop-blur-md">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/16 bg-[#090B12]/95">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3">
         {/* Left: Brand + Jadoo Avatar + Aliens Only Green Badge */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
+          className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0"
         >
           <img
             src={JADOO_OWNER_IMAGE}
             alt="Ustad Jadoo avatar"
             className="w-8 h-8 rounded-full object-cover object-top border border-blue-500/40 contrast-110 shadow-[0_0_12px_rgba(59,130,246,0.35)] shrink-0"
           />
-          <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-3">
-            <span className="font-syne font-extrabold text-sm md:text-base tracking-tight text-[#F4F1EA] chromatic-hover whitespace-nowrap">
-              JADOO PAN THELA
+          <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-3 min-w-0">
+            <span className="font-syne font-extrabold text-xs sm:text-sm md:text-base tracking-tight text-[#F4F1EA] chromatic-hover whitespace-nowrap">
+              JADOO CHAI TAPRI
             </span>
-            <span className="inline-flex items-center gap-1.5 font-mono-hud text-[9.5px] sm:text-[10px] tracking-[0.08em] px-2.5 py-0.5 rounded-full border border-[#B8FF00]/45 bg-[#B8FF00]/12 text-[#B8FF00] whitespace-nowrap w-fit">
+            <span className="inline-flex items-center gap-1.5 font-mono-hud text-[9px] sm:text-[10px] tracking-[0.06em] px-2 py-0.5 rounded-full border border-[#B8FF00]/45 bg-[#B8FF00]/12 text-[#B8FF00] whitespace-nowrap w-fit">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B8FF00] shadow-[0_0_8px_#B8FF00] animate-pulse" />
               ALIENS ONLY • NO HUMANS
             </span>
@@ -74,9 +74,9 @@ export default function NavbarHUD({ currentPath, onNavigate }) {
         </button>
       </div>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Nav Drawer (Solid High-Contrast, Zero Blur) */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#040509]/95 backdrop-blur-xl px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-white/16 bg-[#090B12] px-4 py-4 space-y-2">
           {NAV_LINKS.map((link) => {
             const active = currentPath === link.path;
             return (
