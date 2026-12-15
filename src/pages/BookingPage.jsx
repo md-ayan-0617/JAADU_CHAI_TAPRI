@@ -141,18 +141,15 @@ export default function BookingPage({ onNavigate }) {
   return (
     <div
       ref={pageRef}
-      className="relative min-h-screen w-full pt-28 pb-24 px-4 sm:px-6 md:px-10 bg-[#040509] border-b border-white/10"
+      className="relative min-h-screen w-full pt-32 pb-16 px-4 md:pt-28 md:pb-24 md:px-10 bg-[#040509] border-b border-white/10"
     >
       <div className="max-w-[1160px] mx-auto">
-        <div className="booking-stagger mb-10">
-          <div className="inline-flex items-center gap-2 font-mono-hud text-xs tracking-[0.14em] text-[#B8FF00] bg-[#B8FF00]/10 border border-[#B8FF00]/30 px-3 py-1.5 mb-4">
-            <Rocket className="w-3.5 h-3.5" />
+        <div className="booking-stagger mb-8 md:mb-10">
+          <div className="inline-flex items-center gap-2 font-mono-hud text-[11px] md:text-xs tracking-[0.14em] text-[#B8FF00] bg-[#B8FF00]/10 border border-[#B8FF00]/30 px-3 py-1.5 mb-4">
+            <Rocket className="w-3.5 h-3.5 shrink-0" />
             <span>PAGE 03 // BIOMETRIC ALIEN CHARPAI &amp; UFO PARKING PASS</span>
           </div>
-          <h1
-            className="font-syne font-extrabold uppercase tracking-[-0.03em] leading-[0.98] text-[#F4F1EA]"
-            style={{ fontSize: 'clamp(2rem, 4.5vw, 4.2rem)' }}
-          >
+          <h1 className="font-syne font-extrabold uppercase tracking-[-0.03em] leading-[0.98] text-[#F4F1EA] text-2xl sm:text-4xl md:text-[clamp(2rem,4.5vw,4.2rem)]">
             ALIENS-ONLY <span className="text-[#FF1E56]">CHARPAI</span> &amp; UFO PASS
           </h1>
           <p className="mt-3 font-space text-sm sm:text-base text-[#8E92A4] max-w-2xl">
@@ -163,7 +160,7 @@ export default function BookingPage({ onNavigate }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Form */}
-          <div className="booking-stagger lg:col-span-6 rounded-2xl border border-white/15 bg-[#0B0D15] p-6 sm:p-8">
+          <div className="booking-stagger lg:col-span-6 rounded-2xl border border-white/15 bg-[#0B0D15] px-4 py-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label className="block font-mono-hud text-[11px] tracking-[0.12em] text-[#8E92A4] mb-2">
@@ -312,7 +309,7 @@ export default function BookingPage({ onNavigate }) {
           {/* Right: Neon Lunar Tapri VIP Pass Preview / Placeholder */}
           <div className="booking-stagger lg:col-span-6">
             {vipPass ? (
-              <div className="rounded-2xl border-2 border-[#B8FF00] bg-[#0B0D15] p-6 sm:p-8 space-y-5 shadow-[0_0_55px_rgba(184,255,0,0.22)]">
+              <div className="rounded-2xl border-2 border-[#B8FF00] bg-[#0B0D15] px-4 py-6 md:p-8 space-y-5 shadow-[0_0_55px_rgba(184,255,0,0.22)]">
                 <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-4">
                   <div className="flex items-center gap-3">
                     <img

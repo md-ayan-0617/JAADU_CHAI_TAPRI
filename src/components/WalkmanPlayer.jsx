@@ -48,6 +48,10 @@ export default function WalkmanPlayer() {
   // Probe local /songs/trackX.mp3 overrides once on mount so taps stay 100% synchronous for mobile browsers
   useEffect(() => {
     let cancelled = false;
+    const audio = audioRef.current;
+    if (audio && !audio.getAttribute('src')) {
+      audio.src = CASSETTE_TRACKS[0].streamUrl;
+    }
 
     async function probeLocalTracks() {
       await Promise.allSettled(
@@ -69,6 +73,9 @@ export default function WalkmanPlayer() {
       if (localMapRef.current[initialTrack.localSrc] && !isPlayingRef.current) {
         setResolvedSrc(initialTrack.localSrc);
         setSourceSourceType('LOCAL MP3');
+        if (audioRef.current) {
+          audioRef.current.src = initialTrack.localSrc;
+        }
       } else {
         setSourceSourceType('CRATER STREAM');
       }
@@ -241,10 +248,9 @@ export default function WalkmanPlayer() {
       id="jukebox"
       className="relative w-full py-24 md:py-32 px-4 sm:px-6 md:px-10 bg-[#040509] border-b border-white/10"
     >
-      {/* Real HTML5 Audio Element */}
+      {/* Real HTML5 Audio Element (src managed imperatively so track switch play() is never aborted by React re-render) */}
       <audio
         ref={audioRef}
-        src={resolvedSrc}
         preload="metadata"
         onTimeUpdate={() => {
           if (audioRef.current) setCurrentTime(audioRef.current.currentTime || 0);

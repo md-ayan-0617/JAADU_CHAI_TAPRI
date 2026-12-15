@@ -89,7 +89,7 @@ function AppShell() {
   const handleClearCart = () => setCart([]);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#040509] text-[#F4F1EA]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#040509] text-[#F4F1EA]">
       {/* Zero-Gravity Bioluminescent Ember & Sunlight Particles */}
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none overflow-hidden z-[4]">
         {MOTES.map((m) => (

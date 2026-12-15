@@ -88,22 +88,19 @@ export default function TapriMenu({
     <section
       id="menu"
       ref={sectionRef}
-      className="relative w-full py-24 md:py-32 px-4 sm:px-6 md:px-10 bg-[#040509] border-b border-white/10"
+      className="relative w-full py-16 md:py-32 px-4 md:px-10 bg-[#040509] border-b border-white/10"
     >
       <div className="max-w-[1360px] mx-auto">
         {/* Section Header + Category Filter Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
           <div>
-            <div className="inline-flex flex-wrap items-center gap-2 font-mono-hud text-xs tracking-[0.14em] text-[#FF9F1C] mb-3">
+            <div className="inline-flex flex-wrap items-center gap-2 font-mono-hud text-[11px] md:text-xs tracking-[0.14em] text-[#FF9F1C] mb-3">
               <span>[ SECTION 01 // ALIENS-ONLY RATE CARD ]</span>
               <span className="px-2 py-0.5 rounded bg-[#FF1E56]/15 border border-[#FF1E56]/40 text-[#FF1E56]">
                 STAR-COINS (✦) ONLY • EARTH INR REJECTED
               </span>
             </div>
-            <h2
-              className="font-syne font-extrabold uppercase tracking-[-0.025em] leading-[0.98] text-[#F4F1EA]"
-              style={{ fontSize: 'clamp(1.9rem, 4vw, 3.8rem)' }}
-            >
+            <h2 className="font-syne font-extrabold uppercase tracking-[-0.025em] leading-[0.98] text-[#F4F1EA] text-2xl sm:text-4xl md:text-[clamp(1.9rem,4vw,3.8rem)]">
               INDIAN BRAND <span className="text-[#FF1E56]">CHAI</span> &amp; PAN MASALA
             </h2>
           </div>
@@ -116,7 +113,7 @@ export default function TapriMenu({
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-2 rounded-full border font-mono-hud text-[11px] tracking-[0.08em] transition-all cursor-pointer ${
+                  className={`px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-full border font-mono-hud text-[10px] md:text-[11px] tracking-[0.08em] transition-all cursor-pointer ${
                     active
                       ? 'border-[#FF1E56] bg-[#FF1E56] text-[#F4F1EA] shadow-[0_0_20px_rgba(255,30,86,0.4)]'
                       : 'border-white/15 bg-[#0B0D15] text-[#8E92A4] hover:border-white/35 hover:text-[#F4F1EA]'
@@ -182,7 +179,7 @@ export default function TapriMenu({
                 </div>
 
                 {/* Card Body */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 border-t border-white/10">
+                <div className="px-4 py-5 md:p-6 flex-1 flex flex-col justify-between gap-4 md:gap-5 border-t border-white/10">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="font-mono-hud text-[10px] tracking-[0.12em] text-[#8E92A4]">

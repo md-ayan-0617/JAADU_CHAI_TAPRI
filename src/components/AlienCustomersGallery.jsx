@@ -34,18 +34,15 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
     <section
       id="aliens"
       ref={sectionRef}
-      className="relative w-full py-24 md:py-32 px-4 sm:px-6 md:px-10 bg-[#040509] border-b border-white/10"
+      className="relative w-full py-16 md:py-32 px-4 md:px-10 bg-[#040509] border-b border-white/10"
     >
       <div className="max-w-[1360px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
           <div>
-            <div className="font-mono-hud text-xs tracking-[0.14em] text-[#B8FF00] mb-3">
+            <div className="font-mono-hud text-[11px] md:text-xs tracking-[0.14em] text-[#B8FF00] mb-3">
               [ SECTION B // VERIFIED ALIEN REGULARS ONLY ]
             </div>
-            <h2
-              className="font-syne font-extrabold uppercase tracking-[-0.025em] leading-[1.0] text-[#F4F1EA]"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3.8rem)' }}
-            >
+            <h2 className="font-syne font-extrabold uppercase tracking-[-0.025em] leading-[1.0] text-[#F4F1EA] text-2xl sm:text-4xl md:text-[clamp(2rem,4vw,3.8rem)]">
               EXTRATERRESTRIALS <span className="text-[#B8FF00]">ONLY</span> CLUB
             </h2>
           </div>
@@ -110,7 +107,7 @@ export default function AlienCustomersGallery({ onEnterTapri }) {
               </div>
 
               {/* Quote & Rating */}
-              <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="px-4 py-5 md:p-6 space-y-4 flex-1 flex flex-col justify-between">
                 <blockquote className="font-space text-sm md:text-[15px] text-[#F4F1EA]/90 leading-relaxed italic">
                   &ldquo;{alien.quote}&rdquo;
                 </blockquote>

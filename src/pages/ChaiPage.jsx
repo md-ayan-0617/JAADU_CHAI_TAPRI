@@ -172,7 +172,7 @@ export default function ChaiPage({
 
       <section
         aria-label="Jadoo Chai Tapri 3D Stage"
-        className="relative w-full h-screen min-h-[680px] overflow-hidden bg-[#0A0B10] select-none"
+        className="relative w-full h-[85svh] min-h-[540px] md:h-screen md:min-h-[680px] overflow-hidden bg-[#0A0B10] select-none"
         style={{ touchAction: 'pan-y' }}
       >
         {/* Sleek Shutter Preloader */}
@@ -201,10 +201,9 @@ export default function ChaiPage({
             className="absolute inset-0 z-[5] flex flex-col items-center justify-center pointer-events-none px-4 overflow-hidden"
           >
             <div
-              className="uppercase tracking-[0.04em] leading-[0.86] whitespace-nowrap text-transparent opacity-25 select-none"
+              className="uppercase tracking-[0.04em] leading-[0.86] whitespace-nowrap text-transparent opacity-25 select-none text-[clamp(1.9rem,9.2vw,3.8rem)] md:text-[clamp(2.5rem,11.2vw,11.5rem)]"
               style={{
                 fontFamily: "'Anton', 'Syne', sans-serif",
-                fontSize: 'clamp(2.5rem, 11.2vw, 11.5rem)',
                 WebkitTextStroke: '1px rgba(244, 241, 234, 0.35)',
               }}
             >
@@ -212,10 +211,9 @@ export default function ChaiPage({
             </div>
 
             <div
-              className="uppercase tracking-[0.04em] leading-[0.9] whitespace-nowrap text-[#F4F1EA]/90 select-none"
+              className="uppercase tracking-[0.04em] leading-[0.9] whitespace-nowrap text-[#F4F1EA]/90 select-none text-[clamp(1.9rem,9.2vw,3.8rem)] md:text-[clamp(2.5rem,11.2vw,11.5rem)]"
               style={{
                 fontFamily: "'Anton', 'Syne', sans-serif",
-                fontSize: 'clamp(2.5rem, 11.2vw, 11.5rem)',
                 textShadow: '0 0 40px rgba(59, 130, 246, 0.2)',
               }}
             >
@@ -223,10 +221,9 @@ export default function ChaiPage({
             </div>
 
             <div
-              className="uppercase tracking-[0.04em] leading-[0.86] whitespace-nowrap text-transparent opacity-25 select-none"
+              className="uppercase tracking-[0.04em] leading-[0.86] whitespace-nowrap text-transparent opacity-25 select-none text-[clamp(1.9rem,9.2vw,3.8rem)] md:text-[clamp(2.5rem,11.2vw,11.5rem)]"
               style={{
                 fontFamily: "'Anton', 'Syne', sans-serif",
-                fontSize: 'clamp(2.5rem, 11.2vw, 11.5rem)',
                 WebkitTextStroke: '1px rgba(244, 241, 234, 0.35)',
               }}
             >
@@ -280,13 +277,13 @@ export default function ChaiPage({
           style={{ touchAction: 'pan-y' }}
         />
 
-        {/* Crisp Floating Audio Badge (Bottom-Left on Desktop, Stacked Cleanly Above Scroll CTA on Mobile) */}
+        {/* Crisp Floating Audio Badge (Bottom-Left on Desktop, Positioned Cleanly Below Scroll CTA on Mobile) */}
         <button
           type="button"
           onClick={triggerCubeBurst}
           data-cursor="play"
           data-cursor-label={isPlaying ? 'JADOO SFX ⚡' : 'TAP CUBE ♪'}
-          className={`absolute bottom-20 md:bottom-7 left-1/2 -translate-x-1/2 md:left-8 md:translate-x-0 z-20 pointer-events-auto inline-flex items-center gap-2.5 bg-[#0B0D15] border px-3 py-1.5 text-[10px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
+          className={`absolute bottom-6 md:bottom-7 left-1/2 -translate-x-1/2 md:left-8 md:translate-x-0 z-20 pointer-events-auto inline-flex items-center gap-2.5 bg-[#0B0D15] border px-3 py-1.5 text-[10px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
             isPlaying
               ? 'border-[#B8FF00] text-[#B8FF00]'
               : 'border-white/15 text-[#F4F1EA] hover:border-[#B8FF00]/50'
@@ -316,12 +313,12 @@ export default function ChaiPage({
         </button>
 
         {/* Minimal Bottom Scroll Button ONLY (Zero Blur) */}
-        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
+        <div className="absolute bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
           <button
             type="button"
             onClick={scrollToMenu}
             data-cursor="chai"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 bg-[#090B12]/95 hover:border-[#FF9F1C] hover:text-[#FF9F1C] font-mono-hud text-xs font-semibold tracking-[0.1em] text-[#F4F1EA] transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 md:px-5 md:py-3 rounded-full border border-white/25 bg-[#090B12]/95 hover:border-[#FF9F1C] hover:text-[#FF9F1C] font-mono-hud text-[11px] md:text-xs font-semibold tracking-[0.1em] text-[#F4F1EA] transition-all cursor-pointer whitespace-nowrap"
           >
             <span>SCROLL TO MENU</span>
             <ArrowDown className="w-3.5 h-3.5" />

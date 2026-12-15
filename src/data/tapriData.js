@@ -173,11 +173,11 @@ export const CASSETTE_TRACKS = [
   {
     id: 'track-04',
     side: 'SIDE B // 04',
-    title: '04. Chura Ke Dil Mera — Saturn Orbit FM',
-    artist: 'Kumar Sanu Starship Tapes',
-    durationLabel: '05:27',
-    localSrc: '/songs/track4.mp3',
-    streamUrl: 'https://archive.org/download/jamendo-043876/01.mp3',
+    title: '04 // MAIN CHAI KI TAPRI PE — JADOO SPECIAL MIX',
+    artist: 'Ustad Jadoo & Crater 420 Radio',
+    durationLabel: '00:15',
+    localSrc: '/songs/m.mp3',
+    streamUrl: '/songs/m.mp3',
   },
 ];
 
@@ -186,21 +186,21 @@ export const TAPRI_RULES = [
     id: 'RULE 01',
     hindiStamp: 'थूकना मना है',
     title: 'YAHAN THOOKNA MANA HAI',
-    body: 'Zero gravity mein Vimal ki peek wapas aapke hi helmet pe chipkegi!',
+    body: 'Zero gravity mein peek wapas aapke hi helmet pe aayegi!',
     accent: '#FF9F1C',
   },
   {
     id: 'RULE 02',
     hindiStamp: 'उधार बंद है',
     title: 'UDHAAR EK JADU HAI',
-    body: 'Chahe aap Mars ke Pradhan Mantri ho ya Andromeda ke Don — Cash, UPI ya Star-Coins hi chalega.',
+    body: 'Hum udhaar denge, aur aap gayab ho jaoge. Sirf Star-Coins chalega!',
     accent: '#B8FF00',
   },
   {
     id: 'RULE 03',
     hindiStamp: 'इंसान वर्जित हैं',
     title: 'NO HUMANS ALLOWED',
-    body: 'Dharti ke log yahan bhi EMI aur traffic ki baatein karte hain. Earthlings teleported back to Kasauli!',
+    body: 'Dharti ke log yahan banned hain. Sirf Aliens ki entry hai!',
     accent: '#FF1E56',
   },
 ];
