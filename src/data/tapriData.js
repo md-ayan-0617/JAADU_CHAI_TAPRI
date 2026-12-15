@@ -173,11 +173,11 @@ export const CASSETTE_TRACKS = [
   {
     id: 'track-04',
     side: 'SIDE B // 04',
-    title: '04 // MAIN CHAI KI TAPRI PE — JADOO SPECIAL MIX',
+    title: '04 // MERI CHAI KI TAPTI PE — JADOO SPECIAL MIX',
     artist: 'Ustad Jadoo & Crater 420 Radio',
-    durationLabel: '00:15',
-    localSrc: '/songs/m.mp3',
-    streamUrl: '/songs/m.mp3',
+    durationLabel: '02:16',
+    localSrc: '/songs/m8.mp3',
+    streamUrl: '/songs/m8.mp3',
   },
 ];
 
